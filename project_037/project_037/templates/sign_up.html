@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Sign Up</h1>
+
+<p class="subtitle">
+    Create a new account by filling in the details below.
+</p>
+
+<form method="post">
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="passport">Passport Number</label>
+    <input type="text" id="passport" name="passport" required>
+
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="first_name">First Name</label>
+            <input type="text" id="first_name" name="first_name" required>
+        </div>
+        <div class="form-group">
+            <label for="last_name">Last Name</label>
+            <input type="text" id="last_name" name="last_name" required>
+        </div>
+    </div>
+
+    <label for="birth_date">Birth Date</label>
+    <input type="date" id="birth_date" name="birth_date" required>
+
+    <label>Phone Numbers</label>
+
+    <div id="phones-container" class="phones-container">
+        <div class="phone-row">
+            <input type="text" name="phone_numbers" placeholder="05XXXXXXXX" required>
+        </div>
+    </div>
+
+    <button type="button" class="add-phone-link" onclick="addPhoneField()">+ Add another phone number</button>
+
+    <small style="color:#666; display:block; margin-bottom:15px; margin-top: 5px;">
+        You can add as many phone numbers as you want (10 digits each).
+    </small>
+
+    <div style="margin-top: 20px;">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+    </div>
+
+    <button type="submit">Create Account</button>
+
+</form>
+
+<script>
+    function addPhoneField() {
+        const container = document.getElementById("phones-container");
+
+        // create new row
+        const row = document.createElement("div");
+        row.className = "phone-row";
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.name = "phone_numbers";
+        input.placeholder = "05XXXXXXXX";
+
+        row.appendChild(input);
+        container.appendChild(row);
+    }
+</script>
+
+{% endblock %}

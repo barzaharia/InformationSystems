@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% if not_enough_airplanes %}
+<div class="message error">
+    <p>❌ There are no available airplanes that match the flight requirements.</p>
+    <a href="/add_flight" style="font-weight: bold; margin-top: 10px; display: inline-block;">
+        ← Back to Add Flight
+    </a>
+</div>
+{% endif %}
+
+<h1>Select Airplane</h1>
+<p class="subtitle">Choose an available airplane that matches the flight requirements</p>
+
+{% if available_airplanes %}
+<div class="flights-cards">
+    {% for airplane_id in available_airplanes %}
+    <div class="flight-card">
+        <div class="flight-left">
+            <div class="flight-id">Airplane {{ airplane_id }}</div>
+            <div class="flight-route">Available</div>
+        </div>
+
+        <div class="flight-middle">
+            <!-- Space for future details if needed -->
+        </div>
+
+        <div class="flight-right">
+            <form method="post" action="/select_airplane">
+                <input type="hidden" name="airplane_id" value="{{ airplane_id }}">
+                <button type="submit" class="select-btn">Select</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>No airplanes available.</p>
+{% endif %}
+
+
+<div style="margin-top: 30px;">
+    <a href="/manager_dashboard" style="color:#0F6D6F; font-weight:600;">← Back to Dashboard</a>
+</div>
+
+{% endblock %}

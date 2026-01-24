@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Reservation Cancelled</h1>
+
+<div class="message success">
+    Your reservation has been successfully cancelled.
+</div>
+
+<div
+    style="background-color: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 20px; margin-top: 20px; text-align: left; max-width: 500px; margin-left: auto; margin-right: auto;">
+    <h3 style="margin-top: 0; color: #343a40;">Refund Details</h3>
+    <p style="margin-bottom: 5px;">Original Order Total: <strong>${{ refund_details.original_cost }}</strong></p>
+    <p style="margin-bottom: 5px; color: #dc3545;">Cancellation Fee (5%): <strong>- ${{ refund_details.cancellation_fee
+            }}</strong></p>
+    <hr style="border-top: 1px solid #e9ecef; margin: 15px 0;">
+    <p style="font-size: 1.2em; color: #28a745; margin-bottom: 0;">Estimated Refund: <strong>${{
+            refund_details.refund_amount }}</strong></p>
+    <p style="font-size: 0.9em; color: #6c757d; margin-top: 10px;">The refund will be processed to your original payment
+        method within 5-7 business days.</p>
+</div>
+
+<div style="margin-top: 30px;">
+    <a href="/flights" style="color:#0F6D6F; font-weight:600;">
+        Back to flights page
+    </a>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Active Tickets</h1>
+
+{% if message %}
+<div class="message error">
+    {{ message }}
+</div>
+{% endif %}
+
+<h2>Reservation: {{ reservation_code }}</h2>
+
+{% if seats %}
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Row</th>
+                <th>Column</th>
+                <th>Class</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for seat in seats %}
+            <tr>
+                <td>{{ seat[0] }}</td>
+                <td>{{ seat[1] }}</td>
+                <td>{{ seat[2] }}</td>
+                <td>{{ seat[3] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p>No seats found for this reservation.</p>
+{% endif %}
+
+{% if reservation %}
+<div class="summary-box"
+    style="margin-top: 30px; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+    <p><strong>Status:</strong> {{ reservation[0] }}</p>
+    <p><strong>Flight No:</strong> {{ reservation[2] }}</p>
+    <p><strong>Route:</strong> {{ reservation[3] }}</p>
+    <p><strong>Departure:</strong> {{ reservation[4] }} {{ reservation[5] }}</p>
+    <p><strong>Total Cost:</strong> {{ reservation[1] }}</p>
+</div>
+{% endif %}
+
+{% if can_cancel %}
+<form method="post" action="/cancel_reservation" style="margin-top: 30px;">
+    <button type="submit" style="background-color: #d9534f;">Cancel Reservation</button>
+</form>
+{% elif cancellation_message %}
+<div
+    style="margin-top: 30px; padding: 15px; background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; border-radius: 4px; display: inline-block;">
+    <strong>Notice:</strong> {{ cancellation_message }}
+</div>
+{% endif %}
+
+{% endblock %}
